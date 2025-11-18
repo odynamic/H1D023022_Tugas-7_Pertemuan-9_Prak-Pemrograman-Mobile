@@ -1,16 +1,67 @@
-# h1d023022_tugas7
+# Tugas 7 Pertemuan 9 (Financial Tracker)
 
-A new Flutter project.
+## Identitas
+Dyah Ghaniya Putri
+H1D023022
+Praktikum Pemrograman Mobile (A/F)
 
-## Getting Started
+### Deskripsi Proyek
 
-This project is a starting point for a Flutter application.
+Proyek ini adalah aplikasi personal finance tracker sederhana yang dibuat untuk memenuhi Tugas 7 Praktikum Pemrograman Mobile dengan fokus implementasi pada dashboard dinamis, real data, dan persistensi data pada Shared Preferences.
 
-A few resources to get you started if this is your first Flutter project:
+### 3. Fitur Utama & Kesesuaian Modul
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Login dengan validasi kredensial statis
+- Local storage (Shared Preferences) untuk menyimpan status login dan data pemasukan/anggaran/pengeluaran.
+- Named Routes (`/splash`, `/`, `/home`, `/profile`, `/about`) untuk navigasi.
+- Splash screen untuk pengecekan status login awal.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 4. Penjelasan Struktur dan Kode (Per Bagian)
+
+Proyek ini terdiri dari 7 file utama di dalam folder `lib/`, yang masing-masing bertanggung jawab atas konsep yang berbeda:
+
+#### A. `lib/main.dart`
+* **Peran:** Titik masuk utama aplikasi, mendefinisikan *Theme* (`primaryColor` ruby) dan mengatur semua *Named Routes* yang digunakan untuk navigasi antar halaman.
+
+#### B. `lib/splash_page.dart`
+* **Peran:** Halaman inisialisasi awal.
+* **Konsep Utama:** Menggunakan `initState` untuk memanggil `SharedPreferences`. Bertujuan memeriksa nilai `isLoggedIn`. Jika `true`, diarahkan ke Dashboard (`/home`); jika `false`, diarahkan ke Login (`/`).
+
+#### C. `lib/login_page.dart`
+* **Peran:** Menangani proses autentikasi.
+* **Konsep Utama:** Setelah kredensial berhasil divalidasi, fungsi `_saveUsername` dipanggil untuk menyimpan `username` dan `isLoggedIn: true` ke *Local Storage*, memastikan pengguna tidak perlu login ulang.
+
+#### D. `lib/profile_page.dart`
+* **Peran:** Halaman pengaturan semua data keuangan.
+* **Konsep Utama:** Menggunakan `AlertDialog` untuk mengambil input Pemasukan, Anggaran, dan Pengeluaran. Data yang diinput di-*format* ke string Rupiah (misal: `Rp 5.000.000`) sebelum disimpan ke `SharedPreferences` menggunakan *keys* yang berbeda.
+
+#### E. `lib/home_page.dart`
+* **Peran:** Dashboard utama dan pusat perhitungan.
+* **Konsep Utama:** Di bagian `_loadFinanceData`, semua data keuangan dimuat dari `SharedPreferences`. Setelah itu, dilakukan perhitungan **Sisa Anggaran** secara *real-time* (`limit - expense`). Jika Anggaran belum diatur, menampilkan *Prompt* Anggaran.
+
+#### F. `lib/sidemenu.dart`
+* **Peran:** Widget navigasi di sisi kiri.
+* **Konsep Utama:** Menggunakan `Drawer` dan `ListTile`. Fungsi `onTap` pada menu navigasi menggunakan `Navigator.pushNamed`. Khusus fungsi `Logout`, ia mereset nilai `isLoggedIn` di `SharedPreferences` dan memaksa navigasi kembali ke Splash Screen.
+
+#### G. `lib/about_page.dart`
+* **Peran:** Halaman informasi statis (sebagai contoh rute tambahan).
+* **Konsep Utama:** Implementasi StatelessWidget sederhana yang dipanggil dari Side Menu.
+
+***
+
+### 5. Screenshot Aplikasi
+
+#### 5.1. Halaman Login
+![Halaman Login Aplikasi](login.png)
+
+#### 5.2. Halaman Dashboard (Ringkasan Keuangan)
+![Dashboard Ringkasan Keuangan](dashboard.png)
+
+#### 5.3. Halaman Profil & Pengaturan Anggaran
+![Pengaturan Pemasukan dan Anggaran](profile_settings.png)
+
+#### 5.4. Side Menu
+![Side Menu Navigasi](sidemenu.png)
+
+#### 5.5. About Page
+![About Page](about.png)
