@@ -210,7 +210,6 @@ class _ProfilePageState extends State<ProfilePage> {
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 child: Column(
                   children: [
-                    _buildProfileInfo('ID Pengguna', 'H1D023022_ID', Icons.fingerprint),
                     _buildProfileInfo('Username Tersimpan', storedUsername, Icons.person),
                     _buildProfileInfo('Mata Uang Default', 'IDR (Rupiah)', Icons.attach_money),
                   ],

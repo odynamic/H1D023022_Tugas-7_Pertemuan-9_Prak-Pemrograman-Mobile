@@ -35,7 +35,7 @@ class AboutPage extends StatelessWidget {
               ),
               const SizedBox(height: 40),
               const Text(
-                'Versi 1.0 (H1D023022) | © 2025',
+                'Versi H1D023022 | © 2025',
                 style: TextStyle(color: Colors.grey, fontSize: 12),
               ),
             ],
