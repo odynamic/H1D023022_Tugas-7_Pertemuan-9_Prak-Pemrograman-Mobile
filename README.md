@@ -51,14 +51,17 @@ Proyek ini terdiri dari 7 file utama di dalam folder `lib/`, yang masing-masing 
 
 ### 5. Screenshot Aplikasi
 
-#### 5.1. Halaman Splash Screen & Login
-*(**CATATAN:** Ganti teks ini dengan gambar (screenshot) halaman Splash Screen dan Login Anda)*
+#### 5.1. Halaman Login
+![Halaman Login Aplikasi](login.png)
 
 #### 5.2. Halaman Dashboard (Ringkasan Keuangan)
-*(**CATATAN:** Ganti teks ini dengan gambar (screenshot) halaman Dashboard yang menunjukkan Pemasukan, Pengeluaran, dan Sisa Anggaran Anda)*
+![Dashboard Ringkasan Keuangan](dashboard.png)
 
 #### 5.3. Halaman Profil & Pengaturan Anggaran
-*(**CATATAN:** Ganti teks ini dengan gambar (screenshot) halaman Profile yang menunjukkan opsi Input Pemasukan/Anggaran/Pengeluaran)*
+![Pengaturan Pemasukan dan Anggaran](profile_settings.png)
 
 #### 5.4. Side Menu
-*(**CATATAN:** Ganti teks ini dengan gambar (screenshot) Side Menu yang terbuka)*
+![Side Menu Navigasi](sidemenu.png)
+
+#### 5.5. About Page
+![About Page](about.png)
